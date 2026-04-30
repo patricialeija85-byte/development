@@ -1,0 +1,3 @@
+com\automation\hooks\Hooks.class
+com\automation\runners\TestRunner.class
+com\automation\stepdefinitions\LoginSteps.class
