@@ -1,0 +1,90 @@
+pipeline {
+    agent any
+
+    /*
+       ENVIRONMENT VARIABLES
+       These act as global constants for your pipeline.
+    */
+    environment {
+        // Encapsulation: We fetch secrets from Jenkins Credentials Store
+        // 'my_project_creds' must exist in Jenkins -> Credentials
+        EMAIL_DEFAULT_SENDER = 'patricia.leija.85@gmail.com'
+        PROJECT = 'My Automation Project'
+        AUTOMATION_REPOSITORY_BRANCH = 'development'
+        AUTOMATION_REPOSITORY = 'https://github.com/patricialeija85-byte/development/tree/development'
+        PROFILE = 'src/test/resourses/project/config/jenkins.properties'
+        TEST_URL = "wolterskluwer.com";
+        PREPROD_URL = "preprod.wolterskluwer.com";
+        USER_CREDS = credentials('my_project_creds')
+        PROJECT_DIR = "${env.WORKSPACE}"
+    }
+
+    /*
+       PARAMETERS
+       This allows you to choose the Environment and Cucumber Tags at runtime.
+    */
+    parameters {
+        choice(name: 'ENVIRONMENT', choices: ['QA', 'PREPROD'], description: 'Select the environment to run tests')
+        string(name: 'TAGS', defaultValue: '@Regression', description: 'Enter the Cucumber tags to execute (e.g., @Login or @Smoke)')
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo "Pulling code from repository..."
+                checkout scm
+            }
+        }
+
+        stage('Setup Environment') {
+            steps {
+                script {
+                    echo "Preparing to run tests in: ${params.ENVIRONMENT}"
+                    // Here you could copy specific properties files if needed
+                    // sh "cp src/test/resources/${params.ENVIRONMENT.toLowerCase()}.properties default.properties"
+                }
+            }
+        }
+
+        stage('Execute Automation Tests') {
+            steps {
+                /*
+                  POLYMORPHISM in Maven:
+                  The '-D' flags change the behavior of your framework without changing the code.
+                */
+                sh """
+                    mvn clean test \
+                    -Dbrowser.type=chrome \
+                    -Denv=${params.ENVIRONMENT.toLowerCase()} \
+                    -Dcucumber.filter.tags="${params.TAGS}" \
+                    -Dapp.username=${USER_CREDS_USR} \
+                    -Dapp.password=${USER_CREDS_PSW}
+                """
+            }
+        }
+    }
+
+    /*
+       POST ACTIONS
+       Perfect for handling reports and cleanup.
+    */
+    post {
+        always {
+            echo "Generating Test Reports..."
+            // Archive the Extent Reports or Cucumber JSONs
+            archiveArtifacts artifacts: 'target/reports/**/*', allowEmptyArchive: true
+
+            /*
+               ABSTRACTION: driver.quit() logic
+               We ensure the browser closes even if the test fails.
+            */
+            junit 'target/surefire-reports/*.xml'
+        }
+        success {
+            echo "Pipeline finished successfully!"
+        }
+        failure {
+            echo "Tests failed. Please check the Extent Report for screenshots."
+        }
+    }
+}

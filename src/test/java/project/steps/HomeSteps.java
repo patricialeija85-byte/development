@@ -26,6 +26,11 @@ public class HomeSteps extends Steps {
 
         // ============== WHEN STEPS ==============
 
+        @When ("I select Careers option from header.")
+        public void iSelectCareersOptionFromHeader() {
+            homePage.selectCareersOption();
+        }
+
         @When("I select 2025 Annual Report link")
         public void selectAnualReportLink () {
             homePage.selectAnualReportLink();

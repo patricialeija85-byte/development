@@ -1,7 +1,7 @@
 package common.steps;
 
 /**
- * Abstract base class for all Cucumber common.steps
+ * Abstract base class for all Cucumber common.Steps
  */
 public abstract class Steps {
 

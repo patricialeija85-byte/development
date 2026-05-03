@@ -1,8 +1,8 @@
 package common.steps;
 
+import common.time.Sleep;
 import io.cucumber.java.AfterStep;
 import io.cucumber.java.Scenario;
-import support.Sleep;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 

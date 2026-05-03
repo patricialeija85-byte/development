@@ -66,9 +66,17 @@ public class HomePage extends Page<HomePage> {
         }
     }
 
+    /**
+     * Select Careers option from header.
+     */
+    public void selectCareersOption() {
+        tools.waitForElementVisible(careersOption,10);
+        tools.clickOnElement(careersOption,10);
+    }
+
 
     /**
-     * Click on 2025 Annual Report link
+     * Select 2025 Annual Report link
      */
     public void selectAnualReportLink(){
         tools.waitForElementPresent(anualReportLink,10);
@@ -78,7 +86,7 @@ public class HomePage extends Page<HomePage> {
     }
 
     /**
-     * Click on visitTheBusinessInsightsHubLink
+     * Select visitTheBusinessInsightsHubLink
      */
     public void selectVisitTheBusinessInsightsHubLink(){
         tools.waitForElementPresent(visitTheBusinessInsightsHubLink,10);
