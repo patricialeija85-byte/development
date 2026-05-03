@@ -1,4 +1,4 @@
-package com.automation.utils;
+package common.driver;
 
 import org.apache.commons.io.FileUtils;
 import org.assertj.core.api.Assertions;
