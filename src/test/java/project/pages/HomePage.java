@@ -18,6 +18,11 @@ public class HomePage extends Page<HomePage> {
     @FindBy(xpath = "//*[text()='Careers']")
     public WebElement careersOption;
 
+    @FindBy(xpath="//*[text()='2025 Annual Report']")
+    public WebElement anualReportLink;
+
+    @FindBy(xpath="//*[text()='Visit the Business Insights Hub']")
+    public WebElement visitTheBusinessInsightsHubLink;
 
     /*
      * Page constructor.
@@ -61,13 +66,27 @@ public class HomePage extends Page<HomePage> {
         }
     }
 
+
     /**
-     * Select Careers option from header.
+     * Click on 2025 Annual Report link
      */
-    public void selectCareersOption() {
-        tools.waitForElementVisible(careersOption, 10);
-        tools.clickOnElement(careersOption,10);
+    public void selectAnualReportLink(){
+        tools.waitForElementPresent(anualReportLink,10);
+        tools.scrollIntoView(anualReportLink);
+        tools.waitForElementVisible(anualReportLink,10);
+        tools.clickOnElement(anualReportLink,10);
     }
+
+    /**
+     * Click on visitTheBusinessInsightsHubLink
+     */
+    public void selectVisitTheBusinessInsightsHubLink(){
+        tools.waitForElementPresent(visitTheBusinessInsightsHubLink,10);
+        tools.scrollIntoView(visitTheBusinessInsightsHubLink);
+        tools.waitForElementVisible(visitTheBusinessInsightsHubLink,10);
+        tools.clickOnElement(visitTheBusinessInsightsHubLink,10);
+    }
+
 
 
 }
